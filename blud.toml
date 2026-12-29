@@ -1,0 +1,33 @@
+# For build.py, which copies this into a checkout of plasmux.
+title = "plasmux"
+description = "Documentation of plasmux, a terminal multiplexer for coding agents, written in Blood."
+url = "https://plasmux.bloodpkgs.org"
+repository = "https://github.com/juanpalopez/plasmux"
+image = "docs/social-preview.png"
+logo = "docs/mark.svg"
+icon = "docs/icon.svg"
+css = "docs/style.css"
+visibility = "public"
+exclude = ["bench", "e2e", "tools"]
+links = [
+  { text = "Quick start", href = "docs/quick-start.md" },
+  { text = "Commands", href = "docs/commands.md" },
+  { text = "Homepage", href = "https://juanpalopez.github.io/plasmux/" },
+]
+
+[agents]
+notes = """
+Use plasmux to run several shells or coding agents side by side in one terminal, and to open, read, type into and wait for panes from a script.
+`plasmux skill` prints instructions for an agent that runs inside it.
+"""
+
+[theme]
+accent = { light = "#A8132B", dark = "#F4C54A" }
+radius = "none"
+
+[footer]
+text = "MIT licensed. Not part of the Blood project."
+links = [
+  { text = "Source", href = "https://github.com/juanpalopez/plasmux" },
+  { text = "Report a problem", href = "https://github.com/juanpalopez/plasmux/issues" },
+]

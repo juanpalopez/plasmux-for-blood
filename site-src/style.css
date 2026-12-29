@@ -1,0 +1,8 @@
+@font-face{font-family:Bricolage;src:url(../fonts/bricolage-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Martian;src:url(../fonts/martian-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Martian;src:url(../fonts/martian-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--font-mono:Martian,ui-monospace,Menlo,monospace;--background:#FFFAEB;--foreground:#2B0610;--border:#E2CE97;--card:#FFF3CC;--muted:#FFF3CC;--muted-foreground:#6B4A3F;--accent:#F4C54A;--accent-foreground:#2B0610;--ring:#A8132B}
+:root[data-theme="dark"]{--background:#2B0610;--foreground:#FFF3CC;--border:#6E2B3C;--card:#360A17;--muted:#3D0F1C;--muted-foreground:#C2A49B;--accent:#F4C54A;--accent-foreground:#2B0610;--popover:#360A17;--popover-foreground:#FFF3CC;--ring:#F4C54A}
+main h1,main h2,header.top .brand{font-family:Bricolage,"Arial Narrow",Impact,sans-serif;font-weight:800;letter-spacing:0}
+main h1{font-size:clamp(38px,5vw,60px);line-height:.95}
+main h2{font-size:28px;line-height:1.05}
