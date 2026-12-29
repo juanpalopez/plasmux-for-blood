@@ -1,0 +1,61 @@
+# Makes the documentation from the latest release of plasmux and publishes it.
+name: site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *" # picks up a new release of plasmux within a day
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Get the latest release of plasmux
+        run: |
+          page=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/juanpalopez/plasmux/releases/latest)
+          tag=${page##*/}
+          case $tag in v[0-9]*) ;; *) echo "no release found: $page"; exit 1 ;; esac
+          git clone -q --branch "$tag" https://github.com/juanpalopez/plasmux "$RUNNER_TEMP/plasmux"
+      - name: Install Blood and blud
+        env:
+          BLUD_VERSION: 0.3.0
+          BLUD_COMMIT: d1c9b84ac2d47b03bb54a0e3a8d1568e25bbf3ac
+        run: |
+          blood=$(sed -n 's/^ *toolchain: "\(.*\)"$/\1/p' "$RUNNER_TEMP/plasmux/package.blood")
+          curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v$blood/tools/install/install.sh" | sh -s -- --version "$blood"
+          curl -fsSL "https://raw.githubusercontent.com/ryuzcorp/blud/$BLUD_COMMIT/scripts/install.sh" | BLUD_INSTALL_DIR="$HOME/.local/bin" sh
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: python3 build.py "$RUNNER_TEMP/plasmux" "$RUNNER_TEMP/site"
+      - run: python3 check.py "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
